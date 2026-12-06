@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./public/assets/logo-icon.png" alt="Icône mijoté" width="84" height="84" />
+
 # mijoté
 
 **Votre cuisine illustrée, vivante et intelligente.**  

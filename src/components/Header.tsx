@@ -40,10 +40,15 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={() => onNavigate({ name: 'kitchen' })}
-          className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#151515] hover:opacity-80 transition-opacity cursor-pointer shrink-0"
+          className="inline-flex items-center gap-2 text-xl sm:text-2xl font-extrabold tracking-tight text-[#151515] hover:opacity-80 transition-opacity cursor-pointer shrink-0"
           aria-label="mijoté, retour à la cuisine"
         >
-          mijoté
+          <img
+            src="./assets/logo-icon.png"
+            alt=""
+            className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg object-cover shrink-0 shadow-xs"
+          />
+          <span>mijoté</span>
         </button>
 
         <nav aria-label="Navigation principale" className="flex items-center gap-1 sm:gap-8">
