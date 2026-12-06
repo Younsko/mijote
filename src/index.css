@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #FAF4EC;
+  --bg-mint: #EEF7F2;
+  --surface-white: #FFFFFF;
+  --surface-pill: #FAF5EE;
+  --ink: #151515;
+  --ink-muted: #66615B;
+  --lavender: #938EC8;
+  --butter: #FBD160;
+  --coral: #F4A08E;
+  --sage: #84A25E;
+  --border-soft: rgba(21, 21, 21, 0.08);
+  --shadow-card: 0 20px 50px rgba(32, 24, 18, 0.14), 0 4px 14px rgba(32, 24, 18, 0.06);
+  --shadow-pill: 0 8px 24px rgba(32, 24, 18, 0.14);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-mint);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--lavender);
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mijote-card {
+  background: var(--surface-white);
+  border-radius: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.mijote-pill-shadow {
+  box-shadow: var(--shadow-pill);
+}
+
+.mijote-btn-primary {
+  background-color: var(--ink);
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.mijote-btn-primary:hover:not(:disabled) {
+  background-color: #2b2927;
+  transform: translateY(-1px);
+}
+
+.mijote-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.mijote-btn-butter {
+  background-color: var(--butter);
+  color: var(--ink);
+  border-radius: 9999px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(251, 209, 96, 0.35);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.mijote-btn-butter:hover:not(:disabled) {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+}
+
+.mijote-btn-butter:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Native dialog styling */
+dialog.mijote-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(94vw, 540px);
+  width: 100%;
+  overflow: visible;
+}
+
+dialog.mijote-dialog::backdrop {
+  background: rgba(21, 21, 21, 0.32);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cameraEnter {
+  from {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-camera-enter {
+  animation: cameraEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes scanBeam {
+  0% {
+    top: 22%;
+    opacity: 0.75;
+  }
+  50% {
+    top: 72%;
+    opacity: 1;
+  }
+  100% {
+    top: 22%;
+    opacity: 0.75;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-camera-enter,
+  .animate-scan-beam {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

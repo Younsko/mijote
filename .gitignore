@@ -1,0 +1,10 @@
+node_modules/
+dist/
+media/
+.env
+.env.local
+server/data/*.sqlite
+server/data/*.sqlite-*
+server/data/*.json
+*.log
+.DS_Store
